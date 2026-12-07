@@ -3,7 +3,7 @@ from io import StringIO
 from typing import Optional
 
 DATA = """date,item,quantity,price
-2026-09-01,Apple,10,2.5
+2026-09-01,Apple,10,1 ,2.5
 2026-09-02,Banana,5,3
 2026-09-03,Orange,8,4
 """
@@ -16,8 +16,10 @@ def parse_csv(data: str) -> list[dict]:
 # Уровень 2
 def compute_revenue(rows: list[dict]) -> float:
     return sum(
-        float(row["quantity"]) * float(row["price"])
-        for row in rows
+        map(
+            lambda x: float(x["quantity"]) * float(x["price"]),
+            rows
+        )
     )
 
 
@@ -25,6 +27,11 @@ def compute_revenue(rows: list[dict]) -> float:
 def top_item(rows: list[dict]) -> Optional[dict]:
     return max(
         rows,
-        key=lambda row: int(row["quantity"]) * float(row["price"]),
+        key=lambda row: float(row["quantity"]) * float(row["price"]),
         default=None
     )
+
+# rr = parse_csv(DATA)
+# print(rr)
+# print("общаа выручка: ", compute_revenue(rr))
+# print(top_item(rr))
