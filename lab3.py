@@ -49,13 +49,3 @@ def load_users() -> Result[list[User], str]:
         if USERS
         else Failure("Список пользователей пуст")
     )
-
-
-# Уровень 4
-# Мощность LoadState равна 3, потому что у типа есть три возможных значения:
-# LOADING, SUCCESS и ERROR.
-#
-# Мощность Result[list[User], str] равна мощности list[User] плюс мощности str:
-# |Result[list[User], str]| = |Success[list[User]]| + |Failure[str]|.
-# Так как строки, целые числа и списки в Python не имеют заданного конечного
-# ограничения, этот тип можно считать бесконечным.

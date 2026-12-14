@@ -26,10 +26,6 @@ def top_word(freq: dict[str, int]) -> Optional[str]:
         default=None,
     )
 
-words = split_words(TEXT)
-fr = count_word_frequencies(words)
-res = top_word(fr)
-
-# print ("список слов: ", words)
-# print("частота слов: ",fr)
-# print("самое частое слово: ", res)
+print(split_words(TEXT))
+print(count_word_frequencies(split_words(TEXT)))
+print(top_word(count_word_frequencies(split_words(TEXT))))
