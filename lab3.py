@@ -43,9 +43,12 @@ USERS = (
 )
 
 
+users_result = lambda error: lambda users: (
+    Success(list(users)) if users else Failure(error)
+)
+
+check_users = users_result("Список пользователей пуст")
+
+
 def load_users() -> Result[list[User], str]:
-    return (
-        Success(list(USERS))
-        if USERS
-        else Failure("Список пользователей пуст")
-    )
+    return check_users(USERS)
